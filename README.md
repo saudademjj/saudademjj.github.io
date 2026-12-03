@@ -9,7 +9,7 @@
 ## 特性
 
 - **零构建依赖**：纯静态 HTML + CSS + 原生 JavaScript，推送到 `main` 分支即通过 GitHub Pages 自动部署。
-- **极简实色体系**：全局使用 Geist 与 Noto Sans SC（仅 400 / 700 两档字重、4 级字号、2 色 3 阶纯色），无边框、无分隔线、无动画、无半透明填充，支持深浅色主题切换。
+- **极简实色与克制动效**：全局使用 Geist 与 Noto Sans SC（仅 400 / 700 两档字重、4 级字号、2 色 3 阶纯色），无边框、无分隔线、无半透明填充，搭配卷轴进度条、滚动错峰显影与下划线微交互，并尊重 `prefers-reduced-motion`。
 - **中英文双语切换**：前端轻量切换，状态保存在本地 `localStorage`，无任何第三方埋点或统计脚本。
 - **产品导向目录**：聚合主打开源产品（`Islet`、`luopan`、`drizzle-migration-guard`、`factorio-ai-commander`）、更多项目与上游开源 PR 贡献。
 

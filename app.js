@@ -53,6 +53,11 @@
       mainEl.classList.remove('lang-swap');
       void mainEl.offsetWidth;
       mainEl.classList.add('lang-swap');
+      var clearSwap = function () {
+        mainEl.classList.remove('lang-swap');
+      };
+      mainEl.addEventListener('animationend', clearSwap, { once: true });
+      setTimeout(clearSwap, 320);
     }
     requestAnimationFrame(function () {
       positionNavIndicator(hoveredLink || activeLink);
@@ -191,6 +196,20 @@
     });
   }
 
+  // Remove hero entrance classes once settled so clip-path/transform never clip hover lifts or focus rings
+  var heroEnterItems = Array.prototype.slice.call(document.querySelectorAll('.hero-enter'));
+  heroEnterItems.forEach(function (el) {
+    var clearHeroEnter = function () {
+      el.classList.remove('hero-enter', 'hero-enter-1', 'hero-enter-2', 'hero-enter-3');
+    };
+    if (prefersReduced) {
+      clearHeroEnter();
+    } else {
+      el.addEventListener('animationend', clearHeroEnter, { once: true });
+      setTimeout(clearHeroEnter, 950);
+    }
+  });
+
   // Staggered scroll-triggered clip-path reveals
   var revealItems = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
 
@@ -200,12 +219,17 @@
     function revealElement(el) {
       if (el.classList.contains('is-visible')) return;
       el.classList.add('is-visible');
+      var markDone = function () {
+        el.classList.add('has-revealed');
+      };
       el.addEventListener('transitionend', function onEnd(ev) {
-        if (ev.propertyName === 'transform') {
-          el.classList.add('has-revealed');
+        if (ev.propertyName === 'transform' || ev.propertyName === 'clip-path') {
+          markDone();
           el.removeEventListener('transitionend', onEnd);
         }
       });
+      var stagger = parseInt(el.style.getPropertyValue('--stagger') || '0', 10) || 0;
+      setTimeout(markDone, stagger * 60 + 640);
     }
 
     var observer = new IntersectionObserver(

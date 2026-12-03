@@ -4,21 +4,21 @@
 
 # saudademjj.github.io
 
-Source repository for [saudade.me](https://saudade.me/) — an index of independent open-source products and engineering projects by `saudademjj`.
+Source repository for [saudade.me](https://saudade.me/), an index of independent open-source products and engineering projects by `saudademjj`.
 
 ## Highlights
 
 - **Zero build step**: Static HTML, CSS, and vanilla JavaScript deployed directly via GitHub Pages on push to `main`.
-- **Solid-color design system**: Aligned with [saudade.me/luopan/](https://saudade.me/luopan/) typography and color tokens, supporting manual and system-level Dark / Light themes.
+- **Minimal solid-color design**: Uses Geist and Noto Sans SC with 2 font weights (400 / 700), 4 font sizes, 2 colors and 3 neutral shades, no borders, no dividers, no animations, and no translucent fills, supporting Dark and Light themes.
 - **Chinese & English toggle**: Instant client-side language switch persisted in `localStorage`, with zero third-party analytics or trackers.
-- **Product-first index**: Highlights flagship open-source products (`Islet`, `luopan`, `drizzle-migration-guard`), full-stack projects, and merged upstream PRs.
+- **Product-first index**: Highlights flagship open-source products (`Islet`, `luopan`, `drizzle-migration-guard`, `factorio-ai-commander`), additional projects, and merged upstream PRs.
 
 ## Structure
 
 ```text
 saudademjj.github.io/
 ├── index.html    # Bilingual page markup
-├── styles.css    # Dual-theme solid-color stylesheet
+├── styles.css    # Minimal solid-color dual-theme stylesheet
 ├── app.js        # Theme toggle, language toggle, active section tracking
 ├── CNAME         # Custom domain (saudade.me)
 ├── LICENSE       # MIT License

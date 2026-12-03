@@ -4,21 +4,21 @@
 
 # saudademjj.github.io
 
-[saudade.me](https://saudade.me/) 的源码仓库——独立开源产品与工程项目索引站点。
+[saudade.me](https://saudade.me/) 的源码仓库，独立开源产品与工程项目索引站点。
 
 ## 特性
 
 - **零构建依赖**：纯静态 HTML + CSS + 原生 JavaScript，推送到 `main` 分支即通过 GitHub Pages 自动部署。
-- **实色视觉体系**：与 [luopan 文档站](https://saudade.me/luopan/) 保持一致的配色与字体（`Plus Jakarta Sans` / `Noto Sans SC` / `JetBrains Mono`），内置深浅色主题切换并尊重系统偏好。
+- **极简实色体系**：全局使用 Geist 与 Noto Sans SC（仅 400 / 700 两档字重、4 级字号、2 色 3 阶纯色），无边框、无分隔线、无动画、无半透明填充，支持深浅色主题切换。
 - **中英文双语切换**：前端轻量切换，状态保存在本地 `localStorage`，无任何第三方埋点或统计脚本。
-- **产品导向目录**：聚合主打开源产品（`Islet`、`luopan`、`drizzle-migration-guard`）、全栈项目与上游开源 PR 贡献。
+- **产品导向目录**：聚合主打开源产品（`Islet`、`luopan`、`drizzle-migration-guard`、`factorio-ai-commander`）、更多项目与上游开源 PR 贡献。
 
 ## 文件结构
 
 ```text
 saudademjj.github.io/
 ├── index.html   # 主页结构（中英双语文案）
-├── styles.css   # 实色双主题样式与响应式布局
+├── styles.css   # 极简纯色双主题样式与响应式布局
 ├── app.js       # 主题切换、语言切换与导航高亮
 ├── CNAME        # 自定义域名（saudade.me）
 ├── LICENSE      # MIT 许可证

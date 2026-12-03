@@ -3,6 +3,17 @@
   var langBtn = document.getElementById('lang-toggle');
   var themeBtn = document.getElementById('theme-toggle');
 
+  function syncThemeLabel() {
+    if (!themeBtn) return;
+    var isDark = root.getAttribute('data-theme') === 'dark';
+    var isEn = root.getAttribute('data-lang') === 'en';
+    if (isEn) {
+      themeBtn.textContent = isDark ? 'Light' : 'Dark';
+    } else {
+      themeBtn.textContent = isDark ? '浅色' : '深色';
+    }
+  }
+
   function applyLang(lang) {
     var safeLang = lang === 'en' ? 'en' : 'zh';
     root.setAttribute('data-lang', safeLang);
@@ -13,14 +24,16 @@
     if (langBtn) {
       langBtn.textContent = safeLang === 'en' ? '中文' : 'EN';
     }
+    syncThemeLabel();
     try {
       localStorage.setItem('saudade-lang', safeLang);
     } catch (e) {}
   }
 
   function applyTheme(theme) {
-    var safeTheme = theme === 'light' ? 'light' : 'dark';
+    var safeTheme = theme === 'dark' ? 'dark' : 'light';
     root.setAttribute('data-theme', safeTheme);
+    syncThemeLabel();
     try {
       localStorage.setItem('saudade-theme', safeTheme);
     } catch (e) {}
@@ -37,12 +50,11 @@
 
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       applyTheme(next);
     });
   }
 
-  // Highlight active section in sticky navigation
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.main-nav a'));
   var sections = navLinks
     .map(function (link) {

@@ -1,4 +1,4 @@
-/* Strict 2-color, 3-neutral-shade solid palette; 4 font sizes; 2 weights (400 / 700); 4px spacing grid; kinetic typography & micro-interactions; zero borders, dividers, pills, or transparency. */
+/* Strict 2-color, 3-neutral-shade solid palette; 4 font sizes; 2 weights (400 / 700); 4px spacing grid; kinetic typography, shared-element nav bar, view-transition theme wave & tactile micro-interactions; zero borders, dividers, pills, or transparency. */
 :root,
 [data-theme="light"] {
   --bg: #ffffff;
@@ -12,6 +12,7 @@
   --wrap: 960px;
   --nav-h: 72px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.24, 0.64, 1);
   --font-sans: "Geist", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
   color-scheme: light;
 }
@@ -22,6 +23,21 @@
   --ink: #f5f5f5;
   --accent: #4d9bff;
   color-scheme: dark;
+}
+
+/* Pure solid circular View Transition curtain for theme switches (no cross-fade) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
 }
 
 *,
@@ -70,7 +86,7 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-/* Scroll Progress Bar */
+/* Top Reading Progress Bar */
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -85,7 +101,7 @@ button:focus-visible {
   transition: transform 80ms linear, background-color 280ms var(--ease);
 }
 
-/* Kinetic Entrance & Scroll Reveal (pure solid clip-path + translateY, zero opacity fade) */
+/* Kinetic Entrance, Scroll Reveal & Language Flip (pure solid clip-path + translateY) */
 @keyframes revealUp {
   from {
     clip-path: inset(0 0 100% 0);
@@ -95,6 +111,19 @@ button:focus-visible {
     clip-path: inset(0 0 0 0);
     transform: translateY(0);
   }
+}
+
+@keyframes langSwap {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.lang-swap {
+  animation: langSwap 240ms var(--ease) both;
 }
 
 .hero-enter {
@@ -159,15 +188,18 @@ button:focus-visible {
 .brand {
   font-size: var(--fs-3);
   font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--ink);
-  transition: color 200ms var(--ease), transform 200ms var(--ease);
+  transition: color 200ms var(--ease);
 }
 
 .brand:hover {
   color: var(--accent);
 }
 
+/* Shared-Element Sliding Nav */
 .main-nav {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 32px;
@@ -178,21 +210,8 @@ button:focus-visible {
   font-size: var(--fs-1);
   font-weight: 400;
   color: var(--muted);
-  padding: 4px 0;
+  padding: 8px 0;
   transition: color 200ms var(--ease);
-}
-
-.main-nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 2px;
-  background: var(--accent);
-  transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 260ms var(--ease), background-color 280ms var(--ease);
 }
 
 .main-nav a:hover,
@@ -201,9 +220,16 @@ button:focus-visible {
   font-weight: 700;
 }
 
-.main-nav a:hover::after,
-.main-nav a.active::after {
-  transform: scaleX(1);
+.nav-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: var(--accent);
+  pointer-events: none;
+  transform: translateX(0);
+  transition: transform 320ms var(--ease-spring), width 320ms var(--ease-spring), background-color 280ms var(--ease);
 }
 
 .header-controls {
@@ -219,7 +245,7 @@ button:focus-visible {
   font-weight: 400;
   color: var(--muted);
   padding: 4px 0;
-  transition: color 200ms var(--ease), transform 160ms var(--ease);
+  transition: color 200ms var(--ease), transform 180ms var(--ease-spring);
 }
 
 .ctrl-btn:hover,
@@ -258,13 +284,14 @@ button:focus-visible {
 
 /* Hero */
 .hero {
-  padding: 96px 0 80px;
+  padding: 112px 0 88px;
 }
 
 .hero-title {
   font-size: var(--fs-4);
   font-weight: 700;
   line-height: 1.25;
+  letter-spacing: -0.02em;
   color: var(--ink);
   max-width: 680px;
   margin-bottom: 24px;
@@ -275,7 +302,7 @@ button:focus-visible {
   font-weight: 400;
   color: var(--muted);
   max-width: 600px;
-  margin-bottom: 36px;
+  margin-bottom: 40px;
 }
 
 .hero-actions {
@@ -296,17 +323,16 @@ button:focus-visible {
   color: var(--bg);
   font-size: var(--fs-1);
   font-weight: 700;
-  transition: background-color 220ms var(--ease), color 220ms var(--ease), transform 220ms var(--ease);
+  transition: background-color 220ms var(--ease), color 220ms var(--ease), transform 260ms var(--ease-spring);
 }
 
 .btn-primary:hover {
   background: var(--ink);
   color: var(--bg);
-  transform: translateY(-2px);
 }
 
 .btn-primary:active {
-  transform: translateY(0) scale(0.98);
+  transform: scale(0.97);
 }
 
 .link-secondary {
@@ -331,13 +357,15 @@ button:focus-visible {
 .section-title {
   font-size: var(--fs-3);
   font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--ink);
-  margin-bottom: 40px;
+  margin-bottom: 44px;
 }
 
 .item-title {
   font-size: var(--fs-3);
   font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--ink);
   transition: color 220ms var(--ease);
 }
@@ -346,6 +374,36 @@ button:focus-visible {
   font-size: var(--fs-2);
   font-weight: 400;
   color: var(--muted);
+}
+
+/* Left Solid Accent Guide Rail (pure whitespace at rest, glides vertically on hover/focus) */
+.product-item,
+.project-row,
+.principle-item {
+  position: relative;
+}
+
+.product-item::before,
+.project-row::before,
+.principle-item::before {
+  content: "";
+  position: absolute;
+  left: -16px;
+  top: 4px;
+  bottom: 4px;
+  width: 4px;
+  background: var(--accent);
+  transform-origin: top center;
+  transform: scaleY(0);
+  transition: transform 280ms var(--ease);
+}
+
+.product-item:hover::before,
+.product-item:focus-within::before,
+.project-row:hover::before,
+.project-row:focus-visible::before,
+.principle-item:hover::before {
+  transform: scaleY(1);
 }
 
 /* Flagship Products (2x2 Grid) */
@@ -465,16 +523,32 @@ button:focus-visible {
 }
 
 .pr-item {
+  position: relative;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
+  padding-bottom: 4px;
   font-size: var(--fs-1);
   transition: transform 220ms var(--ease);
 }
 
-.pr-item:hover {
-  transform: translateX(4px);
+.pr-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 260ms var(--ease);
+}
+
+.pr-item:hover::after,
+.pr-item:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .pr-repo {
@@ -490,12 +564,16 @@ button:focus-visible {
   font-weight: 400;
   color: var(--muted);
   flex-shrink: 0;
-  transition: color 200ms var(--ease);
+  transition: color 200ms var(--ease), transform 220ms var(--ease);
 }
 
 .pr-item:hover .pr-repo,
 .pr-item:hover .pr-num {
   color: var(--accent);
+}
+
+.pr-item:hover .pr-num {
+  transform: translateX(4px);
 }
 
 /* Engineering Principles */
@@ -515,6 +593,10 @@ button:focus-visible {
 
 .principle-item:hover {
   transform: translateY(-4px);
+}
+
+.principle-item:hover .item-title {
+  color: var(--accent);
 }
 
 /* Footer */
@@ -576,6 +658,12 @@ button:focus-visible {
   .row-intent {
     clip-path: inset(0 0 0 0);
     transform: translateX(0);
+  }
+
+  .product-item::before,
+  .project-row::before,
+  .principle-item::before {
+    display: none;
   }
 }
 

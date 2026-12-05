@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>saudademjj · Independent Open-Source Products</title>
-  <meta name="description" content="Independent open-source products and developer tooling by saudademjj across desktop apps, AI agent skills, GitHub Actions, and web applications.">
-  <meta property="og:title" content="saudademjj · Independent Open-Source Products">
-  <meta property="og:description" content="Small, self-contained open-source products across Rust, TypeScript, Go, and Python.">
+  <title>saudademjj · Independent Open-Source Software</title>
+  <meta name="description" content="Independent engineering studio by saudademjj: Islet (Rust/Tauri Minecraft launcher), Factorio AI Commander (Rust MCP agent), 26 merged upstream open-source PRs, and systems engineering.">
+  <meta property="og:title" content="saudademjj · Independent Open-Source Software">
+  <meta property="og:description" content="Native-core open-source software in Rust, TypeScript, Go, and Python. 26 merged upstream pull requests.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://saudade.me/">
+  <meta property="og:image" content="https://saudade.me/assets/islet-light.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181818'/%3E%3Crect x='10' y='10' width='12' height='12' rx='2' fill='%230066CC'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
     (function () {
@@ -33,265 +36,205 @@
   </script>
 </head>
 <body>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a href="#top" class="skip-link" data-zh="跳至正文" data-en="Skip to content">跳至正文</a>
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a href="#top" class="brand">saudademjj</a>
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>saudademjj</span>
+      </a>
 
       <nav class="main-nav" aria-label="Primary">
-        <a href="#products" data-zh="产品" data-en="Products">产品</a>
-        <a href="#projects" data-zh="项目" data-en="Projects">项目</a>
-        <a href="#upstream" data-zh="开源贡献" data-en="Upstream">开源贡献</a>
-        <a href="#principles" data-zh="理念" data-en="Principles">理念</a>
+        <a href="#islet" data-zh="Islet 草岛" data-en="Islet">Islet 草岛</a>
+        <a href="#factorio" data-zh="Factorio AI" data-en="Factorio AI">Factorio AI</a>
+        <a href="#upstream" data-zh="上游贡献" data-en="Upstream">上游贡献</a>
+        <a href="#systems" data-zh="系统实践" data-en="Systems">系统实践</a>
         <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
       </nav>
 
       <div class="header-controls">
         <button type="button" class="ctrl-btn" id="lang-toggle" aria-label="Switch language">EN</button>
-        <button type="button" class="ctrl-btn" id="theme-toggle" aria-label="Toggle color theme">深色</button>
-        <a href="https://github.com/saudademjj" target="_blank" rel="noopener noreferrer" class="ctrl-link">GitHub</a>
+        <button type="button" class="ctrl-btn" id="theme-toggle" aria-label="Toggle color theme"></button>
+        <a href="https://github.com/saudademjj" target="_blank" rel="noopener noreferrer" class="ctrl-btn" id="gh-header-link"></a>
       </div>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <div class="wrap">
-        <h1 class="hero-title hero-enter hero-enter-1"
-            data-zh="独立开源产品与工程工具。"
-            data-en="Independent open-source products.">
-          独立开源产品与工程工具。
-        </h1>
-
-        <p class="hero-lead hero-enter hero-enter-2"
-           data-zh="我是 saudademjj，构建轻量、可靠、开箱即用的独立开源软件，覆盖桌面端应用、开发者工具、AI Agent 技能与全栈 Web 应用。"
-           data-en="I am saudademjj. I build lightweight, self-contained open-source software across desktop apps, developer tooling, AI agent skills, and web applications.">
-          我是 saudademjj，构建轻量、可靠、开箱即用的独立开源软件，覆盖桌面端应用、开发者工具、AI Agent 技能与全栈 Web 应用。
-        </p>
-
-        <div class="hero-actions hero-enter hero-enter-3">
-          <a href="#products" class="btn-primary" data-zh="浏览产品" data-en="Explore Products">浏览产品</a>
-          <a href="https://github.com/saudademjj" target="_blank" rel="noopener noreferrer" class="link-secondary" data-zh="GitHub 主页" data-en="GitHub Profile">GitHub 主页</a>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title" id="hero-title">
+            原生内核，<br>直达现场的开源软件。
+          </h1>
+          <p class="hero-lead"
+             data-zh="saudademjj 的独立工程主页。聚焦 Rust 桌面应用、游戏 AI Agent 与主流开源基础架构修复。"
+             data-en="Independent engineering studio by saudademjj. Focused on Rust desktop software, autonomous game agents, and upstream open-source systems.">
+            saudademjj 的独立工程主页。聚焦 Rust 桌面应用、游戏 AI Agent 与主流开源基础架构修复。
+          </p>
+          <div class="hero-actions">
+            <a href="#islet" class="btn-primary" id="hero-cta-primary"></a>
+            <a href="https://github.com/saudademjj" target="_blank" rel="noopener noreferrer" class="btn-ghost" id="hero-cta-secondary"></a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="stat-num">5 MB</div>
+              <div class="stat-label" data-zh="Islet Rust 安装包" data-en="Islet Rust installer">Islet Rust 安装包</div>
+            </div>
+            <div>
+              <div class="stat-num">v0.2.0</div>
+              <div class="stat-label" data-zh="Factorio AI Rust 版" data-en="Factorio AI in Rust">Factorio AI Rust 版</div>
+            </div>
+            <div>
+              <div class="stat-num">26</div>
+              <div class="stat-label" data-zh="主流开源合并 PR" data-en="Merged upstream PRs">主流开源合并 PR</div>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <section id="products" class="section">
-      <div class="wrap">
-        <h2 class="section-title" data-reveal data-zh="主打开源产品" data-en="Open-Source Products">主打开源产品</h2>
-
-        <div class="products-grid">
-          <article class="product-item" data-reveal style="--stagger: 0">
-            <h3 class="item-title">Islet (草岛)</h3>
-            <p class="item-desc"
-               data-zh="小而快的跨平台 Minecraft Java 版启动器。基于 Rust 与 Tauri 构建，支持 Modrinth、CurseForge 与局域网房间码联机。"
-               data-en="Tiny, fast, cross-platform launcher for Minecraft: Java Edition. Built with Rust and Tauri, supporting Modrinth, CurseForge, and room-code multiplayer.">
-              小而快的跨平台 Minecraft Java 版启动器。基于 Rust 与 Tauri 构建，支持 Modrinth、CurseForge 与局域网房间码联机。
-            </p>
-            <div class="item-actions">
-              <a href="https://github.com/saudademjj/islet-launcher/releases/latest" target="_blank" rel="noopener noreferrer" class="action-primary" data-zh="下载发布版" data-en="Download">下载发布版</a>
-              <a href="https://github.com/saudademjj/islet-launcher" target="_blank" rel="noopener noreferrer" class="action-secondary" data-zh="源码" data-en="Source">源码</a>
+        <div class="hero-stage">
+          <a href="#islet" class="stage-frame" aria-label="Explore Islet">
+            <div class="stage-img-wrap">
+              <img id="hero-islet-img" src="assets/islet-zh-light.png" width="2560" height="1600" fetchpriority="high" alt="Islet launcher screenshot">
             </div>
-          </article>
-
-          <article class="product-item" data-reveal style="--stagger: 1">
-            <h3 class="item-title">luopan (罗盘)</h3>
-            <p class="item-desc"
-               data-zh="旅游行程规划 Agent 技能：预算必问、范围限定、门票与开放时间附带官方来源与查询日期，交付前逐条自检。"
-               data-en="Budget-first, scope-limited, source-verified travel itinerary planning skill for AI agents with pre-delivery self-checks.">
-              旅游行程规划 Agent 技能：预算必问、范围限定、门票与开放时间附带官方来源与查询日期，交付前逐条自检。
-            </p>
-            <div class="item-actions">
-              <a href="/luopan/" class="action-primary" data-zh="文档" data-en="Docs">文档</a>
-              <a href="https://github.com/saudademjj/luopan" target="_blank" rel="noopener noreferrer" class="action-secondary" data-zh="源码" data-en="Source">源码</a>
+            <div class="stage-bar">
+              <span class="stage-name">
+                <img src="assets/islet-icon.png" width="24" height="24" alt="">
+                <span data-zh="Islet (草岛) · Minecraft Java 启动器" data-en="Islet · Minecraft Java Launcher">Islet (草岛) · Minecraft Java 启动器</span>
+              </span>
+              <span class="stage-meta">v0.5.1 · Rust / Tauri</span>
             </div>
-          </article>
-
-          <article class="product-item" data-reveal style="--stagger: 2">
-            <h3 class="item-title">drizzle-migration-guard</h3>
-            <p class="item-desc"
-               data-zh="面向 Drizzle ORM 的 GitHub Action，在 Pull Request 阶段识别多分支迁移冲突，并直接给出清晰的修复说明。"
-               data-en="GitHub Action that detects Drizzle ORM migration collisions across branches and explains how to resolve them directly in pull requests.">
-              面向 Drizzle ORM 的 GitHub Action，在 Pull Request 阶段识别多分支迁移冲突，并直接给出清晰的修复说明。
-            </p>
-            <div class="item-actions">
-              <a href="https://github.com/saudademjj/drizzle-migration-guard/releases/latest" target="_blank" rel="noopener noreferrer" class="action-primary" data-zh="发布版" data-en="Release">发布版</a>
-              <a href="https://github.com/saudademjj/drizzle-migration-guard" target="_blank" rel="noopener noreferrer" class="action-secondary" data-zh="源码" data-en="Source">源码</a>
-            </div>
-          </article>
-
-          <article class="product-item" data-reveal style="--stagger: 3">
-            <h3 class="item-title">factorio-ai-commander</h3>
-            <p class="item-desc"
-               data-zh="异星工厂 2.1（原版与太空时代）AI 工程师队友，通过 Lua Mod、RCON 与 MCP 规划产线并操控角色施工，零作弊且支持联机。"
-               data-en="AI engineer teammate for Factorio 2.1 (Base and Space Age) via Lua mod, RCON, and MCP. Plans factories and builds in-game without cheats.">
-              异星工厂 2.1（原版与太空时代）AI 工程师队友，通过 Lua Mod、RCON 与 MCP 规划产线并操控角色施工，零作弊且支持联机。
-            </p>
-            <div class="item-actions">
-              <a href="https://github.com/saudademjj/factorio-ai-commander/blob/main/docs/en/USER_GUIDE.md" target="_blank" rel="noopener noreferrer" class="action-primary" data-zh="使用指南" data-en="User Guide">使用指南</a>
-              <a href="https://github.com/saudademjj/factorio-ai-commander" target="_blank" rel="noopener noreferrer" class="action-secondary" data-zh="源码" data-en="Source">源码</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section">
-      <div class="wrap">
-        <h2 class="section-title" data-reveal data-zh="更多项目" data-en="More Projects">更多项目</h2>
-
-        <div class="project-list">
-          <a href="https://github.com/saudademjj/message" target="_blank" rel="noopener noreferrer" class="project-row" data-reveal style="--stagger: 0">
-            <div class="row-main">
-              <h3 class="item-title">message</h3>
-              <p class="item-desc"
-                 data-zh="零知识中继架构：Go WebSocket 服务端仅转发密文，React 19 与 Web Crypto API 在客户端完成 RSA-OAEP 与 AES-GCM 加解密。"
-                 data-en="Zero-knowledge relay in Go WebSocket with client-side RSA-OAEP and AES-GCM encryption via React 19 and Web Crypto API.">
-                零知识中继架构：Go WebSocket 服务端仅转发密文，React 19 与 Web Crypto API 在客户端完成 RSA-OAEP 与 AES-GCM 加解密。
-              </p>
-            </div>
-            <span class="row-intent" data-zh="查看仓库" data-en="Repository">查看仓库</span>
-          </a>
-
-          <a href="https://github.com/saudademjj/fitness-food" target="_blank" rel="noopener noreferrer" class="project-row" data-reveal style="--stagger: 1">
-            <div class="row-main">
-              <h3 class="item-title">fitness-food</h3>
-              <p class="item-desc"
-                 data-zh="中文饮食自然语言记录应用，优先检索 PostgreSQL 营养数据库并结合多路 AI 校验，追踪 23 项营养素数据。"
-                 data-en="Natural-language Chinese meal logger backed by PostgreSQL nutrition records and AI parsing for 23-dimension nutrient tracking.">
-                中文饮食自然语言记录应用，优先检索 PostgreSQL 营养数据库并结合多路 AI 校验，追踪 23 项营养素数据。
-              </p>
-            </div>
-            <span class="row-intent" data-zh="查看仓库" data-en="Repository">查看仓库</span>
-          </a>
-
-          <a href="https://github.com/saudademjj/Lovejournal-New" target="_blank" rel="noopener noreferrer" class="project-row" data-reveal style="--stagger: 2">
-            <div class="row-main">
-              <h3 class="item-title">Lovejournal-New</h3>
-              <p class="item-desc"
-                 data-zh="结合时间线与地理空间索引的个人记录应用，支持 Markdown 日记、EXIF 坐标解析与 PostgreSQL GIST 地图聚合查询。"
-                 data-en="Personal memory journal uniting timelines, EXIF photo galleries, and PostgreSQL GIST geospatial map clustering.">
-                结合时间线与地理空间索引的个人记录应用，支持 Markdown 日记、EXIF 坐标解析与 PostgreSQL GIST 地图聚合查询。
-              </p>
-            </div>
-            <span class="row-intent" data-zh="查看仓库" data-en="Repository">查看仓库</span>
-          </a>
-
-          <a href="https://github.com/saudademjj/library" target="_blank" rel="noopener noreferrer" class="project-row" data-reveal style="--stagger: 3">
-            <div class="row-main">
-              <h3 class="item-title">library</h3>
-              <p class="item-desc"
-                 data-zh="基于 Next.js 16、Hono 与 Drizzle ORM 的全栈座位预约系统，支持无冲突选座、二维码签到与 RBAC 权限控制。"
-                 data-en="Full-stack seat reservation and QR check-in platform built with Next.js 16, Hono, Drizzle ORM, and role-based access control.">
-                基于 Next.js 16、Hono 与 Drizzle ORM 的全栈座位预约系统，支持无冲突选座、二维码签到与 RBAC 权限控制。
-              </p>
-            </div>
-            <span class="row-intent" data-zh="查看仓库" data-en="Repository">查看仓库</span>
-          </a>
-
-          <a href="https://github.com/saudademjj/bookshelf" target="_blank" rel="noopener noreferrer" class="project-row" data-reveal style="--stagger: 4">
-            <div class="row-main">
-              <h3 class="item-title">bookshelf</h3>
-              <p class="item-desc"
-                 data-zh="采用 Bun 运行时、Hono、Drizzle ORM、SQLite 与 Zod 校验构建的轻量个人图书管理后端接口。"
-                 data-en="Lightweight personal book management REST API powered by Bun, Hono, Drizzle ORM, SQLite, and Zod validation.">
-                采用 Bun 运行时、Hono、Drizzle ORM、SQLite 与 Zod 校验构建的轻量个人图书管理后端接口。
-              </p>
-            </div>
-            <span class="row-intent" data-zh="查看仓库" data-en="Repository">查看仓库</span>
           </a>
         </div>
       </div>
     </section>
 
-    <section id="upstream" class="section">
+    <section id="islet" class="band-surface">
       <div class="wrap">
-        <h2 class="section-title" data-reveal data-zh="上游开源贡献" data-en="Upstream Contributions">上游开源贡献</h2>
-
-        <div class="pr-grid">
-          <a href="https://github.com/pandas-dev/pandas/pull/64649" target="_blank" rel="noopener noreferrer" class="pr-item" data-reveal style="--stagger: 0">
-            <span class="pr-repo">pandas-dev/pandas</span>
-            <span class="pr-num">#64649</span>
-          </a>
-          <a href="https://github.com/renovatebot/renovate/pull/42012" target="_blank" rel="noopener noreferrer" class="pr-item" data-reveal style="--stagger: 1">
-            <span class="pr-repo">renovatebot/renovate</span>
-            <span class="pr-num">#42012</span>
-          </a>
-          <a href="https://github.com/super-productivity/super-productivity/pull/6885" target="_blank" rel="noopener noreferrer" class="pr-item" data-reveal style="--stagger: 2">
-            <span class="pr-repo">super-productivity</span>
-            <span class="pr-num">#6885</span>
-          </a>
-          <a href="https://github.com/rjsf-team/react-jsonschema-form/pull/4994" target="_blank" rel="noopener noreferrer" class="pr-item" data-reveal style="--stagger: 3">
-            <span class="pr-repo">react-jsonschema-form</span>
-            <span class="pr-num">#4994</span>
-          </a>
-          <a href="https://github.com/orhun/git-cliff/pull/1450" target="_blank" rel="noopener noreferrer" class="pr-item" data-reveal style="--stagger: 4">
-            <span class="pr-repo">orhun/git-cliff</span>
-            <span class="pr-num">#1450</span>
-          </a>
-          <a href="https://github.com/Flagsmith/flagsmith/pull/6993" target="_blank" rel="noopener noreferrer" class="pr-item" data-reveal style="--stagger: 5">
-            <span class="pr-repo">Flagsmith/flagsmith</span>
-            <span class="pr-num">#6993</span>
-          </a>
-          <a href="https://github.com/ngrx/platform/pull/5119" target="_blank" rel="noopener noreferrer" class="pr-item" data-reveal style="--stagger: 6">
-            <span class="pr-repo">ngrx/platform</span>
-            <span class="pr-num">#5119</span>
-          </a>
-          <a href="https://github.com/komodorio/helm-dashboard/pull/667" target="_blank" rel="noopener noreferrer" class="pr-item" data-reveal style="--stagger: 7">
-            <span class="pr-repo">komodorio/helm-dashboard</span>
-            <span class="pr-num">#667</span>
-          </a>
-          <a href="https://github.com/topoteretes/cognee/pull/2434" target="_blank" rel="noopener noreferrer" class="pr-item" data-reveal style="--stagger: 8">
-            <span class="pr-repo">topoteretes/cognee</span>
-            <span class="pr-num">#2434</span>
-          </a>
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-zh="Islet (草岛)" data-en="Islet">Islet (草岛)</h2>
+            <p class="section-desc" id="islet-desc"></p>
+          </div>
+          <div class="action-row" id="islet-actions"></div>
         </div>
+
+        <div class="seg-bar" id="islet-tabs" role="tablist" aria-label="Islet views"></div>
+
+        <div class="gallery-canvas">
+          <img id="islet-stage-img" src="assets/islet-zh-light.png" width="2560" height="1600" alt="Islet application view">
+        </div>
+
+        <div class="spec-strip" id="islet-metrics"></div>
       </div>
     </section>
 
-    <section id="principles" class="section">
+    <section id="factorio" class="band-obsidian">
       <div class="wrap">
-        <h2 class="section-title" data-reveal data-zh="工程原则" data-en="Engineering Principles">工程原则</h2>
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Factorio AI Commander</h2>
+            <p class="section-desc" id="factorio-desc"></p>
+          </div>
+          <div class="action-row" id="factorio-actions"></div>
+        </div>
 
-        <div class="principles-grid">
-          <div class="principle-item" data-reveal style="--stagger: 0">
-            <h3 class="item-title" data-zh="轻量与本地优先" data-en="Lightweight and Local-First">轻量与本地优先</h3>
-            <p class="item-desc"
-               data-zh="克制依赖膨胀，优先选择启动快、可离线运行、数据归用户所有的交付形态，包括原生 Rust 桌面包与零构建静态前端。"
-               data-en="Avoid dependency bloat and ship fast, offline-capable software where users keep ownership of their data.">
-              克制依赖膨胀，优先选择启动快、可离线运行、数据归用户所有的交付形态，包括原生 Rust 桌面包与零构建静态前端。
-            </p>
+        <div class="seg-bar" id="factorio-media-tabs">
+          <button type="button" class="seg-btn is-active" data-media="card" data-zh="架构概览" data-en="Overview">架构概览</button>
+          <button type="button" class="seg-btn" data-media="gif" data-zh="实机施工 GIF" data-en="Live Build GIF">实机施工 GIF</button>
+        </div>
+
+        <div class="factorio-grid">
+          <div class="factorio-media">
+            <div class="factorio-viewport">
+              <img id="factorio-img" src="assets/factorio-preview.png" width="1280" height="640" alt="Factorio AI Commander Rust MCP overview">
+            </div>
           </div>
 
-          <div class="principle-item" data-reveal style="--stagger: 1">
-            <h3 class="item-title" data-zh="隐私与事实边界" data-en="Privacy and Verification">隐私与事实边界</h3>
-            <p class="item-desc"
-               data-zh="在架构层保障隐私，采用客户端加解密与零多余埋点，并对 AI 输出强制事实来源核验与确定性数据库兜底。"
-               data-en="Enforce privacy at the architecture layer with client-side cryptography and zero tracking, and pair AI features with deterministic verification.">
-              在架构层保障隐私，采用客户端加解密与零多余埋点，并对 AI 输出强制事实来源核验与确定性数据库兜底。
+          <div class="factorio-console">
+            <div>
+              <div class="cmd-tabs" id="factorio-cmd-tabs"></div>
+            </div>
+            <div class="console-cmd" id="factorio-cmd-line"></div>
+            <div class="trace-list" id="factorio-trace"></div>
+          </div>
+        </div>
+
+        <div class="pipeline-wrap" aria-label="MCP architecture pipeline">
+          <svg class="pipeline-svg" viewBox="0 0 960 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="14" width="166" height="40" rx="10" fill="#0B0B0D" stroke="#2C2C34"/>
+            <text x="85" y="39" text-anchor="middle" fill="#F5F5F7" font-family="Geist Mono, monospace" font-size="13" font-weight="600">@ai / MCP Client</text>
+            <line x1="168" y1="34" x2="236" y2="34" stroke="#4D9BFF" stroke-width="2" class="pipe-dash"/>
+            <rect x="236" y="14" width="162" height="40" rx="10" fill="#0B0B0D" stroke="#4D9BFF"/>
+            <text x="317" y="39" text-anchor="middle" fill="#4D9BFF" font-family="Geist Mono, monospace" font-size="13" font-weight="600">fai-mcp (Rust)</text>
+            <line x1="398" y1="34" x2="466" y2="34" stroke="#4D9BFF" stroke-width="2" class="pipe-dash"/>
+            <rect x="466" y="14" width="110" height="40" rx="10" fill="#0B0B0D" stroke="#2C2C34"/>
+            <text x="521" y="39" text-anchor="middle" fill="#F5F5F7" font-family="Geist Mono, monospace" font-size="13" font-weight="600">RCON</text>
+            <line x1="576" y1="34" x2="644" y2="34" stroke="#4D9BFF" stroke-width="2" class="pipe-dash"/>
+            <rect x="644" y="14" width="160" height="40" rx="10" fill="#0B0B0D" stroke="#2C2C34"/>
+            <text x="724" y="39" text-anchor="middle" fill="#F5F5F7" font-family="Geist Mono, monospace" font-size="13" font-weight="600">Lua Bridge Mod</text>
+            <line x1="804" y1="34" x2="848" y2="34" stroke="#4ADE80" stroke-width="2" class="pipe-dash"/>
+            <rect x="848" y="14" width="110" height="40" rx="10" fill="#0B0B0D" stroke="#2E5A3E"/>
+            <text x="903" y="39" text-anchor="middle" fill="#4ADE80" font-family="Geist Mono, monospace" font-size="13" font-weight="600">0 Cheats</text>
+          </svg>
+        </div>
+
+        <div class="spec-strip" id="factorio-metrics"></div>
+      </div>
+    </section>
+
+    <section id="upstream" class="band-plain">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-zh="上游开源贡献" data-en="Upstream Contributions">上游开源贡献</h2>
+            <p class="section-desc"
+               data-zh="已在 Lance、Nushell、Effect、Marked、Pandas、Renovate 等主流开源仓库合并 26 项 Pull Request。"
+               data-en="26 merged pull requests across Lance, Nushell, Effect, Marked, Pandas, Renovate, and other production open-source codebases.">
+              已在 Lance、Nushell、Effect、Marked、Pandas、Renovate 等主流开源仓库合并 26 项 Pull Request。
             </p>
           </div>
+          <div class="filter-bar" id="pr-filters">
+            <button type="button" class="filter-btn is-active" data-filter="all" data-zh="全部" data-en="All">全部</button>
+            <button type="button" class="filter-btn" data-filter="rust">Rust</button>
+            <button type="button" class="filter-btn" data-filter="ts">TypeScript</button>
+            <button type="button" class="filter-btn" data-filter="other">Python / Go</button>
+          </div>
+        </div>
 
-          <div class="principle-item" data-reveal style="--stagger: 2">
-            <h3 class="item-title" data-zh="清晰、可复现的交付" data-en="Clear, Reproducible Releases">清晰、可复现的交付</h3>
-            <p class="item-desc"
-               data-zh="自动化 CI、明确版本发布与直白的技术文档优先于营销包装，问题反馈与协作统一通过 GitHub Issues 和 PRs 进行。"
-               data-en="Automated CI, reproducible releases, and plain technical documentation over hype. Feedback and collaboration happen directly in GitHub Issues and PRs.">
-              自动化 CI、明确版本发布与直白的技术文档优先于营销包装，问题反馈与协作统一通过 GitHub Issues 和 PRs 进行。
+        <div class="pr-ledger" id="pr-ledger"></div>
+
+        <div class="ledger-foot">
+          <a href="https://github.com/pulls?q=is%3Apr+author%3Asaudademjj+is%3Amerged+-user%3Asaudademjj" target="_blank" rel="noopener noreferrer" class="link-text" id="all-prs-link"></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="systems" class="band-surface">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-zh="系统与工程实践" data-en="Systems & Engineering">系统与工程实践</h2>
+            <p class="section-desc"
+               data-zh="覆盖零知识端到端加密、SAT/CDCL 求解器、无依赖 2D 引擎与全栈数据架构。"
+               data-en="Zero-knowledge cryptography, CDCL SAT solving, zero-dependency engines, and full-stack data systems.">
+              覆盖零知识端到端加密、SAT/CDCL 求解器、无依赖 2D 引擎与全栈数据架构。
             </p>
           </div>
         </div>
+        <div class="systems-grid" id="systems-grid"></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span class="footer-brand">saudademjj</span>
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span><span>saudademjj</span></span>
       <div class="footer-links">
         <a href="https://github.com/saudademjj" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="/luopan/">luopan</a>
+        <a href="https://github.com/saudademjj/islet-launcher" target="_blank" rel="noopener noreferrer">Islet</a>
+        <a href="https://github.com/saudademjj/factorio-ai-commander-space-age" target="_blank" rel="noopener noreferrer">Factorio AI</a>
         <a href="https://github.com/saudademjj/saudademjj.github.io" target="_blank" rel="noopener noreferrer" data-zh="本站源码" data-en="Site Source">本站源码</a>
       </div>
     </div>

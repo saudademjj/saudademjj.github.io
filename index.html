@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>saudademjj · Independent Open-Source Software</title>
-  <meta name="description" content="Independent engineering studio by saudademjj: Islet (Rust/Tauri Minecraft launcher), Factorio AI Commander (Rust MCP agent), 26 merged upstream open-source PRs, and systems engineering.">
+  <meta name="description" content="Independent open-source software by saudademjj: Islet (Rust/Tauri Minecraft launcher), Factorio AI Commander (Rust MCP agent), message, and endless-puzzle-maze.">
   <meta property="og:title" content="saudademjj · Independent Open-Source Software">
-  <meta property="og:description" content="Native-core open-source software in Rust, TypeScript, Go, and Python. 26 merged upstream pull requests.">
+  <meta property="og:description" content="Small, fast open-source software in Rust, TypeScript, and Go.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://saudade.me/">
   <meta property="og:image" content="https://saudade.me/assets/islet-light.png">
@@ -48,8 +48,7 @@
       <nav class="main-nav" aria-label="Primary">
         <a href="#islet" data-zh="Islet 草岛" data-en="Islet">Islet 草岛</a>
         <a href="#factorio" data-zh="Factorio AI" data-en="Factorio AI">Factorio AI</a>
-        <a href="#upstream" data-zh="上游贡献" data-en="Upstream">上游贡献</a>
-        <a href="#systems" data-zh="系统实践" data-en="Systems">系统实践</a>
+        <a href="#more" data-zh="其他项目" data-en="More">其他项目</a>
         <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
       </nav>
 
@@ -66,30 +65,16 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1 class="hero-title" id="hero-title">
-            原生内核，<br>直达现场的开源软件。
+            做小而快的<br>独立开源软件。
           </h1>
           <p class="hero-lead"
-             data-zh="saudademjj 的独立工程主页。聚焦 Rust 桌面应用、游戏 AI Agent 与主流开源基础架构修复。"
-             data-en="Independent engineering studio by saudademjj. Focused on Rust desktop software, autonomous game agents, and upstream open-source systems.">
-            saudademjj 的独立工程主页。聚焦 Rust 桌面应用、游戏 AI Agent 与主流开源基础架构修复。
+             data-zh="我是 saudademjj，主要用 Rust、TypeScript 和 Go 写桌面应用、游戏 AI 与系统工具。"
+             data-en="I am saudademjj. I write desktop apps, game AI agents, and systems tools in Rust, TypeScript, and Go.">
+            我是 saudademjj，主要用 Rust、TypeScript 和 Go 写桌面应用、游戏 AI 与系统工具。
           </p>
           <div class="hero-actions">
             <a href="#islet" class="btn-primary" id="hero-cta-primary"></a>
             <a href="https://github.com/saudademjj" target="_blank" rel="noopener noreferrer" class="btn-ghost" id="hero-cta-secondary"></a>
-          </div>
-          <div class="hero-stats">
-            <div>
-              <div class="stat-num">5 MB</div>
-              <div class="stat-label" data-zh="Islet Rust 安装包" data-en="Islet Rust installer">Islet Rust 安装包</div>
-            </div>
-            <div>
-              <div class="stat-num">v0.2.0</div>
-              <div class="stat-label" data-zh="Factorio AI Rust 版" data-en="Factorio AI in Rust">Factorio AI Rust 版</div>
-            </div>
-            <div>
-              <div class="stat-num">26</div>
-              <div class="stat-label" data-zh="主流开源合并 PR" data-en="Merged upstream PRs">主流开源合并 PR</div>
-            </div>
           </div>
         </div>
 
@@ -184,46 +169,20 @@
       </div>
     </section>
 
-    <section id="upstream" class="band-plain">
+    <section id="more" class="band-plain">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <h2 class="section-title" data-zh="上游开源贡献" data-en="Upstream Contributions">上游开源贡献</h2>
-            <p class="section-desc"
-               data-zh="已在 Lance、Nushell、Effect、Marked、Pandas、Renovate 等主流开源仓库合并 26 项 Pull Request。"
-               data-en="26 merged pull requests across Lance, Nushell, Effect, Marked, Pandas, Renovate, and other production open-source codebases.">
-              已在 Lance、Nushell、Effect、Marked、Pandas、Renovate 等主流开源仓库合并 26 项 Pull Request。
-            </p>
-          </div>
-          <div class="filter-bar" id="pr-filters">
-            <button type="button" class="filter-btn is-active" data-filter="all" data-zh="全部" data-en="All">全部</button>
-            <button type="button" class="filter-btn" data-filter="rust">Rust</button>
-            <button type="button" class="filter-btn" data-filter="ts">TypeScript</button>
-            <button type="button" class="filter-btn" data-filter="other">Python / Go</button>
+            <h2 class="section-title" data-zh="其他项目" data-en="More Projects">其他项目</h2>
           </div>
         </div>
 
-        <div class="pr-ledger" id="pr-ledger"></div>
+        <div class="systems-grid" id="systems-grid"></div>
 
-        <div class="ledger-foot">
+        <div class="upstream-note">
+          <p class="upstream-text" id="upstream-note-text"></p>
           <a href="https://github.com/pulls?q=is%3Apr+author%3Asaudademjj+is%3Amerged+-user%3Asaudademjj" target="_blank" rel="noopener noreferrer" class="link-text" id="all-prs-link"></a>
         </div>
-      </div>
-    </section>
-
-    <section id="systems" class="band-surface">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title" data-zh="系统与工程实践" data-en="Systems & Engineering">系统与工程实践</h2>
-            <p class="section-desc"
-               data-zh="覆盖零知识端到端加密、SAT/CDCL 求解器、无依赖 2D 引擎与全栈数据架构。"
-               data-en="Zero-knowledge cryptography, CDCL SAT solving, zero-dependency engines, and full-stack data systems.">
-              覆盖零知识端到端加密、SAT/CDCL 求解器、无依赖 2D 引擎与全栈数据架构。
-            </p>
-          </div>
-        </div>
-        <div class="systems-grid" id="systems-grid"></div>
       </div>
     </section>
   </main>

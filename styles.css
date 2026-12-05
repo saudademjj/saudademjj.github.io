@@ -305,7 +305,6 @@ button:focus-visible {
   align-items: center;
   flex-wrap: wrap;
   gap: 16px;
-  margin-bottom: 48px;
 }
 
 .btn-primary {
@@ -884,6 +883,29 @@ button:focus-visible {
   justify-content: flex-end;
 }
 
+/* Quiet Upstream Note */
+.upstream-note {
+  margin-top: 72px;
+  padding-top: 32px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.upstream-text {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.upstream-text strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 /* Systems Index (Open Typographic Grid — Zero Nested Cards) */
 .systems-grid {
   display: grid;
@@ -962,7 +984,7 @@ button:focus-visible {
 
 /* Footer */
 .site-footer {
-  background: var(--bg);
+  background: var(--surface);
   border-top: 1px solid var(--hairline);
   padding: 48px 0;
 }

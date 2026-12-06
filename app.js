@@ -119,8 +119,8 @@
         name: 'message',
         url: 'https://github.com/saudademjj/message',
         stack: 'Go · WebSocket · React 19 · Web Crypto',
-        zh: '零知识端到端加密通信架构：Go WebSocket 中继层仅透传密文，客户端使用 Web Crypto API 完成本地 RSA-OAEP 与 AES-GCM 加解密。',
-        en: 'Zero-knowledge E2EE relay where the Go WebSocket server forwards ciphertext only and clients perform local RSA-OAEP + AES-GCM cryptography.',
+        zh: '零知识端到端加密聊天：Go WebSocket 服务端只转发密文，客户端用 Web Crypto API 在本地完成 X3DH、Double Ratchet（P-256）和 AES-GCM 加解密。',
+        en: 'Zero-knowledge E2EE chat: the Go WebSocket server relays ciphertext only, while clients handle X3DH, Double Ratchet (P-256), and AES-GCM locally via Web Crypto.',
       },
       {
         name: 'endless-puzzle-maze',

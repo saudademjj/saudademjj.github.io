@@ -12,11 +12,12 @@
   var DATA = {
     islet: {
       version: 'v0.5.1',
+      websiteUrl: 'https://saudade.me/islet-launcher/',
       repoUrl: 'https://github.com/saudademjj/islet-launcher',
       downloadUrl: 'https://github.com/saudademjj/islet-launcher/releases/latest',
       desc: {
-        zh: '基于 Rust 原生核心与系统 WebView 构建，Windows 安装包仅 5 MB。每个世界都是独立草岛，支持 Modrinth / CurseForge 一键依赖同步、Scaffolding 加密 P2P 房码联机与崩溃日志归因。',
-        en: 'Built on a native Rust core and system WebView with a 5 MB Windows installer. Every world is its own island: Modrinth & CurseForge dependency sync, encrypted Scaffolding P2P room-code multiplayer, and plain-language crash diagnostics.',
+        zh: '采用 Rust 原生核心与系统自带 WebView，Windows 安装包大小为 5 MB。每个世界使用独立目录，支持 Modrinth 与 CurseForge 依赖同步、Scaffolding (U/) 点对点加密联机和崩溃日志诊断。',
+        en: 'Built with a native Rust core and the system WebView, with a 5 MB Windows installer. Each world uses a separate directory, with Modrinth and CurseForge dependency sync, encrypted Scaffolding (U/) peer-to-peer multiplayer, and crash log diagnosis.',
       },
       metrics: [
         { value: '5 MB', zh: 'Windows 安装包', en: 'Windows installer' },
@@ -221,6 +222,9 @@
       '<a class="link-pill" target="_blank" rel="noopener noreferrer" href="' + DATA.islet.downloadUrl + '">' +
         reicon('Download') + '<span>' + (state.lang === 'zh' ? '下载 ' : 'Download ') + DATA.islet.version + '</span>' +
       '</a>' +
+      '<a class="link-text" target="_blank" rel="noopener noreferrer" href="' + DATA.islet.websiteUrl + '?lang=' + state.lang + '">' +
+        '<span>' + (state.lang === 'zh' ? '官网' : 'Website') + '</span>' + reicon('ArrowUpRight') +
+      '</a>' +
       '<a class="link-text" target="_blank" rel="noopener noreferrer" href="' + DATA.islet.repoUrl + '">' +
         '<span>' + (state.lang === 'zh' ? '查看源码' : 'Source') + '</span>' + reicon('ArrowUpRight') +
       '</a>';
@@ -290,8 +294,8 @@
     }).join('');
 
     document.getElementById('upstream-note-text').innerHTML = state.lang === 'zh'
-      ? '也向 <strong>Lance</strong>、<strong>Nushell</strong>、<strong>Effect</strong>、<strong>Marked</strong>、<strong>git-cliff</strong> 等开源项目提交过代码修复。'
-      : 'Also contributed fixes to <strong>Lance</strong>, <strong>Nushell</strong>, <strong>Effect</strong>, <strong>Marked</strong>, <strong>git-cliff</strong>, and other open-source projects.';
+      ? '也向 <strong>libarchive</strong>、<strong>Lance</strong>、<strong>Effect</strong>、<strong>Marked</strong>、<strong>Super Productivity</strong>、<strong>git-cliff</strong>、<strong>Tabularis</strong> 等开源项目提交过代码修复。'
+      : 'Also contributed fixes to <strong>libarchive</strong>, <strong>Lance</strong>, <strong>Effect</strong>, <strong>Marked</strong>, <strong>Super Productivity</strong>, <strong>git-cliff</strong>, <strong>Tabularis</strong>, and other open-source projects.';
     document.getElementById('all-prs-link').innerHTML =
       '<span>' + (state.lang === 'zh' ? '查看已合并 PR' : 'Merged PRs') + '</span>' + reicon('ArrowUpRight');
   }
